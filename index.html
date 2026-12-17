@@ -1,1 +1,367 @@
-/storage/emulated/0/Download/EXPEDO SERVICE - منصة SaaS المتكاملة للخدمات الإدارية والمحاسبية والقانونية (1).html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXPEDO SERVICE | منصة الخدمات الإدارية والمحاسبية والقانونية</title>
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+          colors: {
+            brand: {
+              navy: '#0B3C91',
+              navyLight: '#082A66',
+              blue: '#2F80ED',
+              teal: '#1E9E5A',
+              amber: '#F0A020',
+              accent: '#F5B800',
+              violet: '#7C3AED',
+              danger: '#D64545',
+              bg: '#F3F7FC',
+              surface: '#FFFFFF',
+              text: '#14213D',
+              muted: '#5B6B82',
+              border: '#DCE5F2'
+            }
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(11, 60, 145, 0.08)',
+            card: '0 2px 12px rgba(20, 33, 61, 0.05)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --primary: #0B3C91;
+      --primary-dark: #082A66;
+      --accent: #F5B800;
+      --success: #1E9E5A;
+      --warning: #F0A020;
+      --danger: #D64545;
+      --info: #2F80ED;
+      --bg: #F3F7FC;
+      --surface: #FFFFFF;
+      --text: #14213D;
+      --text-muted: #5B6B82;
+    }
+
+    * { font-family: 'Cairo', sans-serif; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      margin-inline: auto;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #E2E8F0; }
+    ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748B; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .drop-active { border-color: var(--info) !important; background-color: #EFF6FF !important; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in, .animate-pulse, .transition, .transition-all { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== GLOBAL TOASTS ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 inset-inline-start-5 z-[120] flex flex-col gap-2 max-w-sm w-[90vw] sm:w-auto pointer-events-none"></div>
+
+  <!-- ==================== TOP STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-50 bg-brand-navy text-white border-b border-white/10 shadow-md">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="switchRole('visitor')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-blue to-brand-navyLight flex items-center justify-center shadow border border-white/20">
+          <i class="fa-solid fa-layer-group text-lg text-brand-accent"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-2">
+            <span class="font-black text-lg tracking-wide">EXPEDO</span>
+            <span class="text-[10px] font-black bg-brand-accent text-brand-text px-2 py-0.5 rounded-full">SERVICE</span>
+          </div>
+          <p class="text-[11px] text-slate-200 hidden sm:block">منصة الخدمات الإدارية والمحاسبية والقانونية</p>
+        </div>
+      </div>
+
+      <!-- Quick Global Search -->
+      <div class="hidden lg:flex items-center bg-white/10 border border-white/15 rounded-xl px-3 py-1.5 w-80 focus-within:bg-white/15 transition">
+        <i class="fa-solid fa-magnifying-glass text-slate-200 text-xs ms-2"></i>
+        <input id="globalSearchInput" onkeydown="if(event.key==='Enter') handleGlobalSearch()" type="text"
+          placeholder="بحث سريع: NIF, C20, G8, #1002, استيراد..."
+          class="bg-transparent text-xs text-white placeholder:text-slate-300 outline-none w-full" />
+      </div>
+
+      <!-- Role Quick-Switch Strip (Desktop) + Auth Button -->
+      <div class="flex items-center gap-2">
+        <div class="hidden xl:flex items-center bg-white/10 p-1 rounded-xl border border-white/10 text-[11px] font-bold">
+          <button onclick="switchRole('visitor')" data-role-btn="visitor" class="role-pill px-2.5 py-1.5 rounded-lg transition">الزائر</button>
+          <button onclick="switchRole('client')" data-role-btn="client" class="role-pill px-2.5 py-1.5 rounded-lg transition">الزبون</button>
+          <button onclick="switchRole('employee')" data-role-btn="employee" class="role-pill px-2.5 py-1.5 rounded-lg transition">الموظف</button>
+          <button onclick="switchRole('admin')" data-role-btn="admin" class="role-pill px-2.5 py-1.5 rounded-lg transition">المدير</button>
+        </div>
+
+        <div id="liveRoleBadge" class="hidden sm:flex items-center gap-1.5 bg-white/10 border border-white/15 px-2.5 py-1.5 rounded-xl text-[11px] font-bold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="liveRoleText">الزائر</span>
+        </div>
+
+        <button onclick="openAuthModal()" class="flex items-center gap-2 bg-brand-blue hover:bg-blue-600 text-white px-3 sm:px-4 py-2 rounded-xl text-xs font-bold shadow transition active:scale-95 min-h-[44px]">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span class="hidden sm:inline">تسجيل الدخول / تبديل الحساب</span>
+          <span class="sm:hidden">الدخول</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN APP ROOT ==================== -->
+  <main id="appRoot" class="flex-1 pb-16 sm:pb-0"></main>
+
+  <!-- ==================== MOBILE BOTTOM NAV (5 ITEMS) ==================== -->
+  <nav aria-label="التنقل السفلي" class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-brand-border shadow-lg grid grid-cols-5 text-[10px] font-bold">
+    <button onclick="switchRole('visitor')" class="py-2 flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-brand-navy">
+      <i class="fa-solid fa-compass text-sm"></i><span>الزائر</span>
+    </button>
+    <button onclick="openWizardModal()" class="py-2 flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-brand-blue">
+      <i class="fa-solid fa-wand-magic-sparkles text-sm"></i><span>المعالج</span>
+    </button>
+    <button onclick="switchRole('client')" class="py-2 flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-brand-teal">
+      <i class="fa-solid fa-building text-sm"></i><span>الزبون</span>
+    </button>
+    <button onclick="switchRole('employee')" class="py-2 flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-brand-violet">
+      <i class="fa-solid fa-user-tie text-sm"></i><span>الموظف</span>
+    </button>
+    <button onclick="switchRole('admin')" class="py-2 flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-brand-text">
+      <i class="fa-solid fa-crown text-sm text-brand-amber"></i><span>المدير</span>
+    </button>
+  </nav>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-brand-navy text-slate-200 border-t border-white/10 mt-auto">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="font-black text-white">EXPEDO SERVICE</span>
+        <span class="text-slate-300">| حصر داخلي أولي وفق طريقة عمل المؤسسة - الجزائر</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span><i class="fa-solid fa-phone ms-1 text-brand-accent"></i> 0550 00 00 00</span>
+        <span><i class="fa-solid fa-envelope ms-1 text-brand-accent"></i> contact@expedo.dz</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== AUTH & ROLE SWITCHER MODAL ==================== -->
+  <div id="authModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full overflow-hidden fade-in">
+      <div class="bg-brand-navy text-white p-5 sm:p-6 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg sm:text-xl font-black flex items-center gap-2">
+            <i class="fa-solid fa-user-shield text-amber-400"></i>
+            تسجيل الدخول / التبديل بين الحسابات
+          </h3>
+          <p class="text-xs text-slate-300 mt-1">اختر أحد الأدوار الافتراضية مباشرة أو أدخل البريد الإلكتروني وكلمة المرور</p>
+        </div>
+        <button onclick="closeAuthModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button onclick="quickSwitch('visitor')" class="text-right p-4 rounded-2xl border-2 border-brand-border hover:border-brand-blue hover:bg-blue-50/50 transition">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-slate-800"><i class="fa-solid fa-compass ml-1.5 text-brand-blue"></i>الزائر (Visitor)</span>
+              <span class="text-[10px] font-bold bg-blue-100 text-brand-blue px-2 py-0.5 rounded-full">تصفح مباشر</span>
+            </div>
+            <p class="text-[11px] text-slate-500">تصفح جميع الإجراءات والقوالب الموحدة</p>
+          </button>
+
+          <button onclick="quickSwitch('client')" class="text-right p-4 rounded-2xl border-2 border-brand-border hover:border-brand-teal hover:bg-teal-50/50 transition">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-slate-800"><i class="fa-solid fa-building ml-1.5 text-brand-teal"></i>الزبون (Client)</span>
+              <span class="text-[10px] font-bold bg-teal-100 text-brand-teal px-2 py-0.5 rounded-full">معاذ تكستيل</span>
+            </div>
+            <p class="text-[11px] text-slate-500 font-mono">client@mouadtextile.dz / Client@2026</p>
+          </button>
+
+          <button onclick="quickSwitch('employee')" class="text-right p-4 rounded-2xl border-2 border-brand-border hover:border-brand-violet hover:bg-violet-50/50 transition">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-slate-800"><i class="fa-solid fa-user-tie ml-1.5 text-brand-violet"></i>الموظف (Employee)</span>
+              <span class="text-[10px] font-bold bg-violet-100 text-brand-violet px-2 py-0.5 rounded-full">aaba</span>
+            </div>
+            <p class="text-[11px] text-slate-500 font-mono">aaba@expedo.dz / Emp@2026</p>
+          </button>
+
+          <button onclick="quickSwitch('admin')" class="text-right p-4 rounded-2xl border-2 border-brand-border hover:border-brand-navy hover:bg-slate-100 transition">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-slate-800"><i class="fa-solid fa-crown ms-1.5 text-brand-amber"></i>المدير (Admin)</span>
+              <span class="text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">صلاحية كاملة</span>
+            </div>
+            <p class="text-[11px] text-slate-500 font-mono">admin@expedo.dz / Admin@2026</p>
+          </button>
+        </div>
+
+        <hr class="border-brand-border" />
+
+        <form onsubmit="handleManualLogin(event)" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">البريد الإلكتروني</label>
+              <input id="loginEmail" type="email" required placeholder="admin@expedo.dz" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-blue" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">كلمة المرور</label>
+              <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-blue" />
+            </div>
+          </div>
+          <div id="loginError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
+          <button type="submit" class="w-full bg-brand-navy hover:bg-brand-navyLight text-white font-bold py-2.5 rounded-xl transition shadow">
+            دخول إلى الحساب
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GENERIC MODAL ==================== -->
+  <div id="genericModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-3 sm:p-5">
+    <div id="genericModalBox" class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto fade-in"></div>
+  </div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. SHARED REACTIVE IN-MEMORY STATE (CROSS-ROLE SYNC)
+    // =========================================================================
+    const ACCOUNTS = [
+      { role: 'visitor',  label: 'الزائر', email: 'visitor@expedo.dz', pass: '', name: 'زائر' },
+      { role: 'client',   label: 'الزبون (معاذ تكستيل)', email: 'client@mouadtextile.dz', pass: 'Client@2026', name: 'شركة معاذ تكستيل' },
+      { role: 'employee', label: 'الموظف (aaba)', email: 'aaba@expedo.dz', pass: 'Emp@2026', name: 'aaba' },
+      { role: 'admin',    label: 'مدير النظام (Admin)', email: 'admin@expedo.dz', pass: 'Admin@2026', name: 'Admin' }
+    ];
+
+    const LEGAL_FORM_VARS = {
+      SARL: { associates_label: 'الشركاء', capital_label: 'رأس مال الشركة ذات المسؤولية المحدودة', governance_label: 'جمعية الشركاء والوكيل المسير' },
+      EURL: { associates_label: 'الشريك الوحيد', capital_label: 'رأس مال مؤسسة الشخص الوحيد', governance_label: 'الشريك الوحيد المسير' },
+      SNC:  { associates_label: 'الشركاء المتضامنون', capital_label: 'رأس مال شركة التضامن', governance_label: 'قرار الشركاء بالإجماع' },
+      SPA:  { associates_label: 'المساهمون', capital_label: 'رأس مال شركة ذات الأسهم', governance_label: 'مجلس الإدارة والجمعية العامة' }
+    };
+
+    const state = {
+      role: 'visitor',
+      adminTab: 'dashboard',
+      adminSidebarOpen: false,
+      visitorFilter: {
+        query: '',
+        entity: 'all',
+        pillar: 'الكل',
+        legalForm: 'SARL',
+        wilaya: 'الجزائر',
+        commune: 'براقي',
+        chips: {
+          has_premises: true,
+          has_employees: true,
+          imports_inputs: false,
+          exports: false,
+          ecommerce: false,
+          has_brand: true
+        }
+      },
+      wizard: {
+        step: 1,
+        activity: '',
+        legalStatus: '',
+        wilaya: 'الجزائر',
+        commune: 'براقي',
+        hasPremises: '',
+        hasEmployees: '',
+        importsPurpose: '' // 'inputs' | 'resale' | 'micro' | 'none' | 'unknown'
+      },
+      governingAttributes: [
+        {
+          id: 'attr-tax',
+          key: 'tax_regime',
+          label: 'النظام الجبائي (Tax Regime)',
+          value: 'حقيقي (Réel)',
+          source: 'derived', // 'declared' | 'derived' | 'staff_confirmed'
+          effectiveFrom: '2026-05-12',
+          confirmedBy: null
+        },
+        {
+          id: 'attr-emp',
+          key: 'employees_count',
+          label: 'عدد العمال الأجراء',
+          value: '14 عاملاً',
+          source: 'declared',
+          effectiveFrom: '2026-06-01',
+          confirmedBy: null
+        },
+        {
+          id: 'attr-act',
+          key: 'activities',
+          label: 'الأنشطة والقطاعات المعتمدة',
+          value: 'الإنتاج (النسيج والملابس)',
+          source: 'staff_confirmed',
+          effectiveFrom: '2026-05-12',
+          confirmedBy: 'aaba'
+        }
+      ],
+      portalAccountsInventory: [
+        { portal: 'جبايتك (Jibayatic)', hasAccount: true, managedBy: 'firm', lastVerifiedAt: '2026-11-10' },
+        { portal: 'سجيلكم (Sidjilcom CNRC)', hasAccount: true, managedBy: 'firm', lastVerifiedAt: '2026-11-04' },
+        { portal: 'ضمانكم (Damancom CASNOS)', hasAccount: true, managedBy: 'client', lastVerifiedAt: '2026-10-22' },
+        { portal: 'تصريحاتي (Télédeclaration CNAS)', hasAccount: true, managedBy: 'firm', lastVerifiedAt: '2026-11-15' },
+        { portal: 'ALCES الجمارك', hasAccount: false, managedBy: 'client', lastVerifiedAt: '2026-09-18' }
+      ],
+      auditLog: [
+        { id: 'AUD-01', actor: 'Admin', action: 'تأكيد خاصية الأنشطة المعتمدة', entity: 'client_attribute #attr-act', meta: 'source=staff_confirmed · effective_from=2026-05-12', ts: '2026-12-17 09:15' },
+        { id: 'AUD-02', actor: 'aaba', action: 'تحديث تقدم ملف شطب السجل التجاري', entity: 'order #1002', meta: 'progress=60% · ball_in_court=firm', ts: '2026-12-17 11:02' },
+        { id: 'AUD-03', actor: 'client_owner', action: 'تحديث شرائح المسار الإنتاجي', entity: 'journey #prod-create', meta: 'wilaya=الجزائر · commune=براقي', ts: '2026-12-17 14:20' }
+      ],
+      alertFilter: 'all',
+      orderFilter: { query: '', status: 'الكل' },
+      clientFilter: '',
+
+      // Client 17 procedures (Mouad Textile - Productive Activity)
+      clientProcedures: [
+        { id: 1, name: 'التسمية التجارية (CNRC)', status: 'completed', note: 'تم الحصول على شهادة التسمية.', doc: 'تسمية_تجارية.pdf' },
+        { id: 2, name: 'عقد الإيجار (الموثق)', status: 'completed', note: 'تم اعتماد عقد الإيجار وتوثيقه.', doc: 'عقد_الإيجار.pdf' },
+        { id: 3, name: 'السجل التجاري (RC)', status: 'completed', note: 'تم استخراج السجل التجاري الإلكتروني.', doc: 'السجل_التجاري.pdf' },
+        { id: 4, name: 'الرقم التعريفي الجبائي (NIF)', status: 'completed', note: 'تم استخراج شهادة NIF.', doc: 'شهادة_NIF.pdf' },
+        { id: 5, name: 'تصريح بالوجود الجبائي (C20)', status: 'waiting', note: 'بانتظار صدور تصريح C20 من إدارة الضرائب.', doc: null },
+        { id: 6, name: 'التسجيل في CNAS', status: 'processing', note: 'تم إيداع طلب تسجيل صاحب العمل.', doc: null },
+        { id: 7, name: 'الانتساب إلى CASNOS', status: 'completed', note: 'تم التسجيل بنجاح.', doc: 'شهادة_CASNOS.pdf' },
+        { id: 8, name: 'التسجيل في منصة جبايتك', status: 'completed', note: 'تم تفعيل الحساب الجبائي.', doc: 'وصول_جبايتك.pdf' },
+        { id: 9, name: 'الرقم التعريفي الإحصائي (NIS)', status: 'processing', note: 'قيد المعالجة لدى الديوان الوطني للإحصائيات.', doc: null },
+        { id: 10, name: 'الحساب البنكي المهني', status: 'completed', note: 'تم فتح الحساب وتسليم RIP.', doc: 'شهادة_RIP.pdf' },
+        { id: 11, name: 'السجلات القانونية (المحكمة)', status: 'completed', note: 'تم التأشير على سجل الجرد واليومية.', doc: 'سجلات_المحكمة.pdf' },
+        { id: 12, name: 'سجلات مفتشية العمل', status: 'completed
